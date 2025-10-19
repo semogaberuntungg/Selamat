@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIF Preview</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background-color: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-family: sans-serif;
+    }
+    img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border: none;
+    }
+    .caption {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+    .visitor {
+      margin-top: 5px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    .comments {
+      width: 90%;
+      max-width: 600px;
+      margin-top: 30px;
+      background: #111;
+      border-radius: 10px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <img src="gif/1.gif" alt="GIF Preview">
+  <div class="caption">Semangat terus ya ✨</div>
+  <div class="visitor">
+    <img src="https://visitor-badge.laobi.icu/badge?page_id=semogaberuntungg.Selamat" alt="visitor counter">
+  </div>
+
+<div class="commentbox"></div>
+<script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
+<script>commentBox('my-project-id')</script>
+
+</body>
+</html>
