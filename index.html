@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GIF Preview</title>
+  <title>Video Preview</title>
   <link rel="icon" href="gif/images.jfif" type="image/png">
 
   <style>
-    /* DASAR */
     html, body {
       height: 100%;
       margin: 0;
@@ -17,46 +16,32 @@
       justify-content: center;
       align-items: center;
       color: white;
-      font-family: "Poppins", sans-serif;
-      text-align: center;
-      overflow-x: hidden;
-    }
-
-    /* LOADER */
-    #loader {
-      color: white;
-      font-size: 18px;
       font-family: sans-serif;
-      margin-top: 20px;
-      animation: blink 1s infinite;
-    }
-    @keyframes blink {
-      50% { opacity: 0.5; }
+      overflow: hidden;
     }
 
-    /* GIF */
-    img {
-      max-width: 90%;
-      max-height: 60vh;
+    /* Ukuran video disamakan seperti GIF sebelumnya */
+    video {
+      max-width: 100%;
+      max-height: 80vh; /* tinggi video sama seperti GIF dulu */
       object-fit: contain;
+      display: block;
       border: none;
     }
 
-    /* TEKS */
     .caption {
-      margin-top: 15px;
-      font-size: 20px;
-      font-weight: 600;
+      margin-top: 10px;
+      font-size: 18px;
+      text-align: center;
+      white-space: nowrap;
     }
 
-    /* COUNTER */
     .visitor {
-      margin-top: 10px;
+      margin-top: 5px;
       font-size: 14px;
       opacity: 0.8;
     }
 
-    /* KOMENTAR */
     .commentbox {
       width: 90%;
       max-width: 600px;
@@ -64,37 +49,33 @@
       background: #111;
       border-radius: 10px;
       padding: 10px;
-      box-shadow: 0 0 10px rgba(255,255,255,0.1);
     }
 
-    /* RESPONSIF UNTUK MOBILE */
+    /* Saat tampilan mobile, tulisan jadi dua baris */
     @media (max-width: 600px) {
-      img { max-height: 50vh; }
       .caption {
-        font-size: 18px;
-        white-space: pre-line; /* agar \n jadi baris baru */
+        font-size: 16px;
+        white-space: pre-line;
       }
     }
 
-    @media (max-width: 480px) {
-      .caption { font-size: 16px; }
-      .visitor { font-size: 12px; }
+    #loader {
+      color: white;
+      font-family: sans-serif;
+      margin-top: 20px;
     }
   </style>
-
-  <script>
-    window.onload = () => document.getElementById('loader').style.display = 'none';
-  </script>
 </head>
 
 <body>
   <div id="loader">Loading...</div>
 
-  <img src="gif/1.gif" alt="GIF Preview">
+  <!-- Video autoplay, loop, dan muted agar bisa jalan otomatis di iPhone -->
+  <video autoplay loop muted playsinline preload="auto" poster="gif/thumbnail.jpg">
+    <source src="gif/11.mp4" type="video/mp4">
+  </video>
 
-  <!-- Teks utama -->
-  <div class="caption">Gelengkan kepala dan katakan
-"HIDUP JOKOWI !"</div>
+  <div class="caption">Gelengkan kepala dan katakan<br>“HIDUP JOWOWI !”</div>
 
   <div class="visitor">
     <img src="https://visitor-badge.laobi.icu/badge?page_id=semogaberuntungg.Selamat" alt="visitor counter">
@@ -102,11 +83,11 @@
 
   <div class="commentbox"></div>
 
-  <!-- SCRIPT KOMENTAR -->
   <script async src="https://cdn.jsdelivr.net/npm/commentbox.io/dist/commentBox.min.js"></script>
   <script>
     window.addEventListener('load', () => {
-      commentBox('my-project-id', { className: 'commentbox' });
+      document.getElementById('loader').style.display = 'none';
+      commentBox('5654695112605696-proj', { className: 'commentbox' });
     });
   </script>
 </body>
