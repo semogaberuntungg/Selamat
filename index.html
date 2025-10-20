@@ -20,10 +20,9 @@
       overflow: hidden;
     }
 
-    /* Ukuran video disamakan seperti GIF sebelumnya */
     video {
       max-width: 100%;
-      max-height: 80vh; /* tinggi video sama seperti GIF dulu */
+      max-height: 80vh;
       object-fit: contain;
       display: block;
       border: none;
@@ -33,7 +32,6 @@
       margin-top: 10px;
       font-size: 18px;
       text-align: center;
-      white-space: nowrap;
     }
 
     .visitor {
@@ -51,7 +49,6 @@
       padding: 10px;
     }
 
-    /* Saat tampilan mobile, tulisan jadi dua baris */
     @media (max-width: 600px) {
       .caption {
         font-size: 16px;
@@ -70,12 +67,13 @@
 <body>
   <div id="loader">Loading...</div>
 
-  <!-- Video autoplay, loop, dan muted agar bisa jalan otomatis di iPhone -->
-  <video autoplay loop muted playsinline preload="auto" poster="gif/thumbnail.jpg">
+  <!-- Video dengan suara (tidak autoplay) -->
+  <video controls loop playsinline preload="auto" poster="gif/thumbnail.jpg">
     <source src="gif/11.mp4" type="video/mp4">
+    Browser Anda tidak mendukung pemutaran video.
   </video>
 
-  <div class="caption">Gelengkan kepala dan katakan<br>“HIDUP JOWOWI !”</div>
+  <div class="caption">gelengkan kepala dan katakan<br>“aku lapar”</div>
 
   <div class="visitor">
     <img src="https://visitor-badge.laobi.icu/badge?page_id=semogaberuntungg.Selamat" alt="visitor counter">
