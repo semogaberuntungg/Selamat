@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GIF Preview</title>
+  <link rel="icon" href="gif/images.jfif" type="image/png">
+
   <style>
     html, body {
       height: 100%;
@@ -40,17 +42,36 @@
       padding: 10px;
     }
   </style>
+  <style>
+  #loader {
+    color: white;
+    font-family: sans-serif;
+    margin-top: 20px;
+  }
+</style>
+<div id="loader">Loading...</div>
+<script>
+  window.onload = () => document.getElementById('loader').style.display = 'none';
+</script>
 </head>
 <body>
   <img src="gif/1.gif" alt="GIF Preview">
-  <div class="caption">Semangat terus ya ✨</div>
+  <div class="caption">gelengkan kepala dan katakan “HIDUP JOKOWI”</div>
   <div class="visitor">
     <img src="https://visitor-badge.laobi.icu/badge?page_id=semogaberuntungg.Selamat" alt="visitor counter">
   </div>
 
 <div class="commentbox"></div>
-<script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
-<script>commentBox('my-project-id')</script>
 
+  <!-- Muat script komentar terakhir dan pakai async -->
+  <script async src="https://cdn.jsdelivr.net/npm/commentbox.io/dist/commentBox.min.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      commentBox('my-project-id', {
+        className: 'commentbox'
+      });
+    });
+  </script>
 </body>
 </html>
+  
